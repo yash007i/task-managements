@@ -4,7 +4,6 @@ from src.models.user import User
 from src.schemas.auth import UserCreate
 from passlib.context import CryptContext
 
-# This handles password hashing using bcrypt
 pwd_context = CryptContext(schemes=["bcrypt"], deprecated="auto")
 
 def hash_password(password: str) -> str:
@@ -14,11 +13,13 @@ def verify_password(plain_password: str, hashed_password: str) -> bool:
     return pwd_context.verify(plain_password, hashed_password)
 
 async def get_user_by_email(db: AsyncSession, email: str):
-    result = await db.execute(select(User).where(User.email == email))
+    query = select(User).where(User.email == email)
+    result = await db.execute(query)
     return result.scalar_one_or_none()
 
 async def get_user_by_username(db: AsyncSession, username: str):
-    result = await db.execute(select(User).where(User.username == username))
+    query = select(User).where(User.username == username)
+    result = await db.execute(query)
     return result.scalar_one_or_none()
 
 async def create_user(db: AsyncSession, user_data: UserCreate):

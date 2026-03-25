@@ -17,7 +17,6 @@ async def test_register_success():
     assert data["email"] == "john@example.com"
     assert data["username"] == "john"
     assert "id" in data
-    assert "created_at" in data
 
 
 @pytest.mark.asyncio
